@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Opos Teresa">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Preparador de Opos para Teresa</title>
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --page: #fff8fb;
+      --ink: #46364a;
+      --muted: #8a6d7d;
+      --pink: #e85f9a;
+      --green: #45a66a;
+      --blue: #4e8fd8;
+      --yellow: #ffd45c;
+      --border: #ffd0e4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, #ffe1ed 0 26px, transparent 27px),
+        radial-gradient(circle at 82% 23%, #e8f7de 0 30px, transparent 31px),
+        radial-gradient(circle at 17% 78%, #fff0be 0 28px, transparent 29px),
+        radial-gradient(circle at 84% 78%, #e0f6ff 0 26px, transparent 27px),
+        linear-gradient(180deg, #fff8fb 0%, #fff8fb 100%);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Avenir Next", "Avenir", "Segoe UI", Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      padding: max(22px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      place-items: center;
+    }
+
+    .panel {
+      position: relative;
+      z-index: 2;
+      width: min(86vw, 760px);
+      min-height: min(72svh, 560px);
+      padding: clamp(24px, 4.2vw, 36px);
+      border: 3px solid var(--border);
+      background: var(--paper);
+      box-shadow: 0 14px 0 rgba(239, 214, 227, 0.74), 0 28px 50px rgba(112, 73, 98, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      max-width: 640px;
+      margin: 0 auto clamp(24px, 4vw, 34px);
+      color: #d84f8d;
+      font-family: "Comic Sans MS", "Trebuchet MS", "Avenir Next", cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 20px);
+      margin: 0 auto;
+      max-width: 650px;
+    }
+
+    .card {
+      display: grid;
+      min-height: clamp(132px, 20vw, 162px);
+      padding: 14px 12px;
+      border: 3px solid currentColor;
+      place-items: center;
+    }
+
+    .card.pink {
+      color: var(--pink);
+      background: #ffe4ef;
+    }
+
+    .card.green {
+      color: var(--green);
+      background: #e4f6df;
+    }
+
+    .card.blue {
+      color: var(--blue);
+      background: #dff0ff;
+    }
+
+    .label {
+      font-size: clamp(1rem, 2.1vw, 1.25rem);
+      font-weight: 800;
+    }
+
+    .topic {
+      color: var(--ink);
+      font-family: "Comic Sans MS", "Trebuchet MS", "Avenir Next", cursive;
+      font-size: clamp(2rem, 4.9vw, 3rem);
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: grid;
+      justify-items: center;
+      margin-top: clamp(28px, 4.4vw, 42px);
+      gap: 14px;
+    }
+
+    button {
+      min-width: min(82vw, 330px);
+      min-height: 62px;
+      padding: 14px 26px;
+      border: 0;
+      background: #f176a8;
+      box-shadow: 0 7px 0 #c94f83, 0 14px 26px rgba(211, 84, 139, 0.22);
+      color: #ffffff;
+      cursor: pointer;
+      font: 800 clamp(1.05rem, 2.5vw, 1.35rem) "Trebuchet MS", "Avenir Next", sans-serif;
+      letter-spacing: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #c94f83, 0 8px 16px rgba(211, 84, 139, 0.18);
+    }
+
+    .message {
+      min-height: 22px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      font-weight: 800;
+    }
+
+    .pulse .topic {
+      animation: pop 220ms ease-out;
+    }
+
+    .decor {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .pencil {
+      width: 25px;
+      height: 138px;
+      filter: drop-shadow(0 5px 0 rgba(119, 95, 83, 0.14));
+    }
+
+    .pencil::before,
+    .pencil::after {
+      position: absolute;
+      content: "";
+      left: 0;
+      width: 100%;
+    }
+
+    .pencil::before {
+      top: 18px;
+      height: 100px;
+      border: 2px solid #775f53;
+      background: var(--pencil-color);
+    }
+
+    .pencil::after {
+      top: 118px;
+      height: 14px;
+      border: 2px solid #775f53;
+      background: #f6a7bd;
+    }
+
+    .tip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-right: 12.5px solid transparent;
+      border-bottom: 20px solid #f2c58c;
+      border-left: 12.5px solid transparent;
+    }
+
+    .lead {
+      position: absolute;
+      top: 0;
+      left: 8px;
+      width: 0;
+      height: 0;
+      border-right: 4.5px solid transparent;
+      border-bottom: 8px solid #4a3b42;
+      border-left: 4.5px solid transparent;
+    }
+
+    .shine {
+      position: absolute;
+      top: 24px;
+      left: 11px;
+      width: 3px;
+      height: 88px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .flower {
+      width: 76px;
+      height: 92px;
+    }
+
+    .flower::before {
+      position: absolute;
+      content: "";
+      left: 37px;
+      top: 43px;
+      width: 5px;
+      height: 48px;
+      background: #75b66a;
+    }
+
+    .petal,
+    .center {
+      position: absolute;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+    }
+
+    .petal {
+      width: 28px;
+      height: 28px;
+      background: var(--petal-color);
+    }
+
+    .petal.one {
+      left: 24px;
+      top: 0;
+    }
+
+    .petal.two {
+      left: 47px;
+      top: 18px;
+    }
+
+    .petal.three {
+      left: 39px;
+      top: 45px;
+    }
+
+    .petal.four {
+      left: 9px;
+      top: 45px;
+    }
+
+    .petal.five {
+      left: 0;
+      top: 18px;
+    }
+
+    .center {
+      left: 25px;
+      top: 25px;
+      width: 26px;
+      height: 26px;
+      background: var(--yellow);
+    }
+
+    .pencil.left-top {
+      left: clamp(24px, 6vw, 58px);
+      top: clamp(70px, 13vh, 110px);
+      --pencil-color: #f8c84f;
+      transform: rotate(-10deg);
+    }
+
+    .pencil.right-top {
+      top: clamp(82px, 14vh, 122px);
+      right: clamp(30px, 7vw, 70px);
+      --pencil-color: #72c6ec;
+      transform: rotate(11deg);
+    }
+
+    .pencil.left-bottom {
+      bottom: clamp(80px, 12vh, 130px);
+      left: clamp(56px, 9vw, 108px);
+      --pencil-color: #ff9f7a;
+      transform: rotate(13deg);
+    }
+
+    .pencil.right-bottom {
+      right: clamp(70px, 10vw, 122px);
+      bottom: clamp(84px, 12vh, 136px);
+      --pencil-color: #92d178;
+      transform: rotate(-13deg);
+    }
+
+    .flower.one {
+      top: clamp(24px, 6vh, 54px);
+      left: clamp(76px, 12vw, 124px);
+      --petal-color: #ff9fc4;
+    }
+
+    .flower.two {
+      top: clamp(30px, 6vh, 60px);
+      right: clamp(76px, 12vw, 124px);
+      --petal-color: #a5dc7b;
+      transform: scale(0.88);
+    }
+
+    .flower.three {
+      bottom: clamp(18px, 5vh, 46px);
+      left: clamp(36px, 7vw, 82px);
+      --petal-color: #8fc5ff;
+      transform: scale(0.82);
+    }
+
+    .flower.four {
+      right: clamp(36px, 7vw, 82px);
+      bottom: clamp(18px, 5vh, 46px);
+      --petal-color: #ffb0d0;
+      transform: scale(0.82);
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.92);
+      }
+
+      55% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        overflow: auto;
+      }
+
+      .stage {
+        align-items: start;
+        min-height: 100svh;
+        padding-top: 22px;
+      }
+
+      .panel {
+        width: min(94vw, 520px);
+        min-height: 0;
+        padding: 22px 18px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .card {
+        min-height: 116px;
+      }
+
+      .decor {
+        opacity: 0.58;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="decor pencil left-top" aria-hidden="true">
+      <span class="tip"></span><span class="lead"></span><span class="shine"></span>
+    </div>
+    <div class="decor pencil right-top" aria-hidden="true">
+      <span class="tip"></span><span class="lead"></span><span class="shine"></span>
+    </div>
+    <div class="decor pencil left-bottom" aria-hidden="true">
+      <span class="tip"></span><span class="lead"></span><span class="shine"></span>
+    </div>
+    <div class="decor pencil right-bottom" aria-hidden="true">
+      <span class="tip"></span><span class="lead"></span><span class="shine"></span>
+    </div>
+
+    <div class="decor flower one" aria-hidden="true">
+      <span class="petal one"></span><span class="petal two"></span><span class="petal three"></span>
+      <span class="petal four"></span><span class="petal five"></span><span class="center"></span>
+    </div>
+    <div class="decor flower two" aria-hidden="true">
+      <span class="petal one"></span><span class="petal two"></span><span class="petal three"></span>
+      <span class="petal four"></span><span class="petal five"></span><span class="center"></span>
+    </div>
+    <div class="decor flower three" aria-hidden="true">
+      <span class="petal one"></span><span class="petal two"></span><span class="petal three"></span>
+      <span class="petal four"></span><span class="petal five"></span><span class="center"></span>
+    </div>
+    <div class="decor flower four" aria-hidden="true">
+      <span class="petal one"></span><span class="petal two"></span><span class="petal three"></span>
+      <span class="petal four"></span><span class="petal five"></span><span class="center"></span>
+    </div>
+
+    <section class="panel" aria-label="Preparador de oposiciones">
+      <h1>Preparador de Opos para Teresa</h1>
+
+      <div class="cards" id="cards">
+        <article class="card pink">
+          <div class="label">Rosa</div>
+          <div class="topic" id="pink-topic">---</div>
+        </article>
+        <article class="card green">
+          <div class="label">Verde</div>
+          <div class="topic" id="green-topic">---</div>
+        </article>
+        <article class="card blue">
+          <div class="label">Azul</div>
+          <div class="topic" id="blue-topic">---</div>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="draw-button">Sacar temas aleatorios</button>
+        <p class="message" id="message">---</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const groups = {
+      pink: [2, 3, 4, 5, 6, 7, 8, 9],
+      green: [11, 12, 13, 14, 15, 16, 17],
+      blue: [18, 19, 21, 23, 24]
+    };
+
+    const labels = {
+      pink: document.getElementById("pink-topic"),
+      green: document.getElementById("green-topic"),
+      blue: document.getElementById("blue-topic")
+    };
+
+    const cards = document.getElementById("cards");
+    const button = document.getElementById("draw-button");
+    const message = document.getElementById("message");
+
+    function randomFrom(values) {
+      return values[Math.floor(Math.random() * values.length)];
+    }
+
+    function drawTopics() {
+      labels.pink.textContent = "Tema " + randomFrom(groups.pink);
+      labels.green.textContent = "Tema " + randomFrom(groups.green);
+      labels.blue.textContent = "Tema " + randomFrom(groups.blue);
+      message.textContent = "Suerte, Teresa!";
+
+      cards.classList.remove("pulse");
+      void cards.offsetWidth;
+      cards.classList.add("pulse");
+    }
+
+    button.addEventListener("click", drawTopics);
+    window.addEventListener("load", drawTopics);
+  </script>
+</body>
+</html>
